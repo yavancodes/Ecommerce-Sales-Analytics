@@ -1,0 +1,30 @@
+-- Power BI DAX Measures
+-- Profit is estimated using 30% of Sales because source data has no Profit field.
+
+Total Revenue = SUM(ecommerce_sales[Sales])
+
+Assumed Profit = [Total Revenue] * 0.30
+
+Total Orders = DISTINCTCOUNT(ecommerce_sales[Order_ID])
+
+Total Quantity = SUM(ecommerce_sales[Quantity])
+
+Unique Customers = DISTINCTCOUNT(ecommerce_sales[Customer_ID])
+
+Average Order Value = DIVIDE([Total Revenue], [Total Orders], 0)
+
+Average Discount = AVERAGE(ecommerce_sales[Discount_Percent])
+
+Delivered Orders = CALCULATE([Total Orders], ecommerce_sales[Order_Status] = "Delivered")
+
+Shipped Orders = CALCULATE([Total Orders], ecommerce_sales[Order_Status] = "Shipped")
+
+Cancelled Orders = CALCULATE([Total Orders], ecommerce_sales[Order_Status] = "Cancelled")
+
+Returned Orders = CALCULATE([Total Orders], ecommerce_sales[Order_Status] = "Returned")
+
+Sales Target = 2500000
+
+Sales vs Target % = DIVIDE([Total Revenue], [Sales Target], 0)
+
+Target Remaining = [Sales Target] - [Total Revenue]
